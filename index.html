@@ -1,206 +1,179 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ダイスダンジョン：深淵の迷宮</title>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ダイスダンジョン - 30部屋の深淵</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--p:#171f33;--p2:#202c45;--line:#3a4b68;--gold:#ffd166;--red:#ff7185;--green:#7ee0a3;--blue:#7dd3fc}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#243454,#0b1020 68%);color:#f3f6fc;font-family:system-ui,"Noto Sans JP",sans-serif}main{max-width:1050px;margin:auto;padding:18px 14px 50px}h1{margin:0;font-size:clamp(24px,4vw,36px)}h2{font-size:17px;margin:0 0 10px}.muted{color:#aebbd0;font-size:13px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}.stat,.panel{background:linear-gradient(145deg,#1b2740,#141c2e);border:1px solid var(--line);border-radius:14px;padding:12px}.stat small{display:block;color:#aebbd0;font-size:11px}.stat b{font-size:20px}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.panel{margin-bottom:12px}.map{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.room{padding:10px 4px;min-height:65px;border:1px solid #52627c;border-radius:10px;background:#202c45;color:#e8eefb;font-size:12px}.room.current{outline:2px solid var(--gold);background:#59471e}.room.done{opacity:.4}.room:disabled{cursor:default;opacity:.5}button{border:0;border-radius:10px;padding:10px 13px;font-weight:750;background:var(--gold);color:#241c0b;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button.secondary{background:#33435f;color:white}button.green{background:var(--green);color:#102319}button.red{background:var(--red);color:#2b0b12}.actions{display:flex;gap:8px;flex-wrap:wrap}.enemy{display:flex;gap:12px;align-items:center}.monster{font-size:48px;width:60px;text-align:center}.bar{height:10px;background:#36435a;border-radius:20px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#fb7185,#f59e0b)}.dice{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.die{width:55px;height:55px;background:#f8fafc;color:#111827;border:2px solid #94a3b8;border-radius:12px;font-size:32px;font-weight:900;box-shadow:0 4px #64748b;padding:0}.die.kept{background:#fff0b8;border-color:#fbbf24;transform:translateY(-4px);box-shadow:0 7px #b7791f}.die:disabled{opacity:.85}.log{height:150px;overflow:auto;background:#0c1322;padding:9px;border-radius:9px;font-size:12px;line-height:1.6}.log p{margin:0 0 4px}.gold{color:var(--gold)}.good{color:var(--green)}.bad{color:#ff9baa}.skill{border-top:1px solid var(--line);padding:8px 0}.skill:first-of-type{border:0}.choice{display:block;width:100%;margin:7px 0;text-align:left;background:#2a3a58;color:white;border:1px solid #627797;box-shadow:none}.modalbg{position:fixed;inset:0;background:#050914e8;display:none;place-items:center;padding:16px;z-index:9}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#19243a;border:1px solid #7184a4;border-radius:17px;padding:20px}.modal h2{font-size:23px}.shoprow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 0}.shoprow button{white-space:nowrap}.tag{display:inline-block;background:#33435f;border-radius:99px;padding:3px 8px;font-size:11px;color:#dbeafe;margin:2px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.map{grid-template-columns:repeat(5,1fr)}.die{width:49px;height:49px;font-size:29px}}
-</style></head><body><main>
-<div class="top"><div><h1>🎲 ダイスダンジョン：深淵の迷宮</h1><div class="muted">毎回変わる迷宮を攻略し、装備とスキルを強化して深淵の王を目指せ。</div></div><button class="secondary" id="newRun">新しい冒険</button></div>
+:root{--bg:#101522;--panel:#1b2638;--panel2:#24334a;--line:#3c506d;--text:#edf3ff;--muted:#aab8cf;--gold:#ffd166;--red:#ff6b6b;--green:#65d69a;--blue:#7cc7ff;--purple:#c5a4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#263956,#101522 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(25px,5vw,38px);margin:4px 0;color:var(--gold);letter-spacing:.06em}.sub{color:var(--muted);font-size:13px}.stats{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px 11px;min-width:92px}.stat b{display:block;font-size:17px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.panel{background:linear-gradient(180deg,#202d42,#182335);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 24px #0004;min-width:0}.panel h2{margin:0 0 11px;font-size:18px;color:var(--gold)}button{background:#38577d;color:white;border:1px solid #6386b2;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;margin:3px;transition:.15s}button:hover{filter:brightness(1.16);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:#936a23;border-color:#e7bd5b}.danger{background:#743d4a;border-color:#bd6978}.good{background:#28634d;border-color:#5db58e}.ghost{background:#26364c}.dice-row{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.die{width:49px;height:49px;background:#f3f0e8;color:#202b3a;border:0;border-radius:10px;display:grid;place-items:center;font-size:27px;font-weight:900;box-shadow:inset 0 -4px #c6c1b7,0 4px 8px #0005;cursor:pointer;touch-action:manipulation;transition:transform .18s,box-shadow .18s,outline .18s}.die.keep{transform:translateY(-5px);outline:3px solid var(--green);box-shadow:0 0 15px #65d69a99,inset 0 -4px #c6c1b7}.die:disabled{opacity:1;cursor:default}.rolling{animation:shake .12s infinite alternate}@keyframes shake{from{transform:rotate(-12deg) translateY(-2px)}to{transform:rotate(12deg) translateY(2px)}}.bar{height:13px;background:#0d1420;border-radius:20px;overflow:hidden;border:1px solid #50627c}.fill{height:100%;transition:width .35s}.hp{background:linear-gradient(90deg,#36b76f,#8be28f)}.ehp{background:linear-gradient(90deg,#d94a56,#ff9a63)}.mp{background:linear-gradient(90deg,#4389e8,#8ccfff)}.meter{display:flex;justify-content:space-between;font-size:13px;margin:8px 0 5px}.enemy{display:flex;gap:13px;align-items:center;min-height:112px}.sprite{width:112px;height:112px;image-rendering:pixelated;background:#111a29;border:2px solid #50627c;border-radius:12px;flex:none}.sprite.hit{animation:hit .2s 2}.sprite.attack-flash{animation:attackFlash .28s ease-out}.sprite.magic-flash{animation:magicFlash .45s ease-out}.sprite.crit-flash{animation:critFlash .5s ease-out}@keyframes attackFlash{0%{filter:brightness(1)}35%{filter:brightness(2.8) sepia(1);transform:scale(1.06)}100%{filter:brightness(1);transform:scale(1)}}@keyframes hit{50%{filter:brightness(3);transform:translateX(5px)}}@keyframes magicFlash{35%{filter:brightness(2.4) hue-rotate(90deg);box-shadow:0 0 25px #8b8bff}100%{filter:none}}@keyframes critFlash{30%{filter:brightness(3) sepia(1);transform:scale(1.12)}100%{filter:none}}.actions{display:flex;flex-wrap:wrap;gap:3px}.log{height:280px;overflow:auto;background:#0d1522;border:1px solid #35455d;border-radius:10px;padding:9px;font-size:12.5px;line-height:1.6}.log p{margin:0 0 4px;border-bottom:1px dashed #27364a;padding-bottom:3px}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.purple{color:var(--purple)}.muted{color:var(--muted)}.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.node{border:1px solid var(--line);background:#182437;border-radius:9px;text-align:center;padding:7px 2px;font-size:11px}.node.done{opacity:.38}.node.current{border-color:var(--gold);box-shadow:0 0 0 2px #ffd16633}.route-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.route-card{border:1px solid var(--line);background:#111c2c;border-radius:12px;padding:11px}.route-card b{display:block;margin-bottom:5px}.items,.shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.item,.shopitem{background:#111c2c;border:1px solid #34465f;border-radius:9px;padding:8px;font-size:13px}.item b{display:block}.shopitem .icon{font-size:26px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#050a12dd;display:grid;place-items:center;padding:14px;z-index:10}.modal>div{max-width:650px;width:100%;max-height:88vh;overflow:auto;background:#1c2a40;border:1px solid #6884a9;border-radius:16px;padding:16px}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.modalhead h2{margin:0;color:var(--gold)}.footer{margin-top:13px;color:var(--muted);font-size:11px;text-align:center}.tag{display:inline-block;border:1px solid #536a88;border-radius:20px;padding:2px 7px;font-size:11px;color:var(--muted);margin:2px}.spellgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spell{background:#111c2c;border:1px solid #405777;border-radius:10px;padding:9px}.spell button{width:100%}.eventbox{background:#111c2c;border:1px solid #405777;border-radius:12px;padding:13px;margin:8px 0}.big-damage{font-size:25px;font-weight:900;color:var(--gold)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.sprite{width:90px;height:90px}.log{height:190px}.map{grid-template-columns:repeat(5,1fr)}.route-options{grid-template-columns:1fr 1fr}.items,.shopgrid,.spellgrid{grid-template-columns:1fr 1fr}}@media(max-width:420px){main{padding:9px}.stat{min-width:80px;padding:7px}.route-options{grid-template-columns:1fr}.die{width:44px;height:44px}}
+
+/* Smartphone / touch improvements */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden;overscroll-behavior-y:contain}
+button{min-height:42px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:hover{transform:none}
+.die{min-width:48px;min-height:48px;padding:0;margin:2px;touch-action:manipulation}
+.panel,.route-card,.eventbox,.spell,.item,.shopitem{overflow-wrap:anywhere}
+.log{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media(max-width:760px){main{padding:10px}.top{align-items:flex-start}.top>div:last-child{display:flex;flex-wrap:wrap}.top button{flex:1 1 auto}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{min-width:0;padding:7px 8px}.stat b{font-size:16px}.grid{grid-template-columns:minmax(0,1fr)}.panel{padding:11px}.enemy{align-items:flex-start}.sprite{width:76px;height:76px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.actions button{width:100%;margin:0;min-height:46px;padding:9px 6px}.dice-row{justify-content:center;gap:5px}.die{width:clamp(43px,12vw,54px);height:clamp(43px,12vw,54px);font-size:25px}.route-options{grid-template-columns:repeat(2,minmax(0,1fr))}.items,.shopgrid,.spellgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.modal{padding:8px;align-items:end}.modal>div{max-height:88dvh;padding:13px 11px;padding-bottom:calc(13px + env(safe-area-inset-bottom))}}
+@media(max-width:420px){main{padding:7px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.route-options{grid-template-columns:1fr}.items,.shopgrid,.spellgrid{grid-template-columns:1fr}.enemy{gap:8px}.sprite{width:68px;height:68px}.log{height:170px}.die{width:46px;height:46px}.modal{align-items:center}}
+</style>
+</head>
+<body><main>
+<div class="top"><div><h1>⚄ ダイスダンジョン</h1><div class="sub">30部屋の深淵 — 運と戦略で最深部を目指せ</div></div><div class="top-controls"><button class="ghost" onclick="saveGame(true)">💾 セーブ</button><button class="ghost" onclick="restoreSavedGame(true)">↩ 続きから</button><button class="ghost" onclick="showInventory()">🎒 アイテム一覧</button><button class="ghost" onclick="showHelp()">？ 遊び方</button></div></div>
 <div class="stats">
-<div class="stat"><small>階層</small><b id="floor">1</b></div><div class="stat"><small>HP</small><b id="hp">50</b></div><div class="stat"><small>コイン</small><b id="coins">0</b></div><div class="stat"><small>サイコロ数（固定）</small><b id="diceCount">5個</b></div><div class="stat"><small>攻撃力</small><b id="attackStat">0</b></div><div class="stat"><small>防御力</small><b id="defStat">0</b></div>
+ <div class="stat">部屋<b id="roomStat">0 / 30</b></div><div class="stat">🪙 コイン<b id="coins">15</b></div><div class="stat">⚔️ 攻撃力<b id="atk">0</b></div><div class="stat">🛡️ 防御力<b id="def">0</b></div><div class="stat">✨ 会心率<b id="crit">0%</b></div><div class="stat">🧪 HP薬<b id="potions">2</b></div><div class="stat">🔷 MP<b id="mpStat">30 / 40</b></div>
 </div>
-<div class="layout"><div>
-<section class="panel"><h2>🗺️ 分岐ダンジョン <span class="muted">サイコロで進む道が決まる！</span></h2><div id="map" class="map"></div><div class="actions" style="margin-top:10px"><button id="routeRoll">🎲 ルートサイコロを振る</button></div><p class="muted" id="roomDesc">サイコロを振って、左ルートか右ルートを決めよう。出目1〜3は左、4〜6は右！</p></section>
-<section class="panel"><h2>⚔️ 戦闘 <span class="muted" id="turnLabel"></span></h2><div class="enemy"><div class="monster" id="enemyIcon">🟢</div><div style="flex:1"><b id="enemyName">スライム</b><div class="muted" id="enemyHP">HP 10/10</div><div class="bar"><span id="enemyBar"></span></div><div class="muted" id="enemyIntent">行動：攻撃</div></div></div>
-<div class="dice" id="dice"></div><div class="muted" id="diceHelp">サイコロを振り、残したい目をクリックしてキープ。最大3回。</div><div class="actions"><button id="roll">🎲 振る</button><button class="secondary" id="attack">この目で攻撃</button><button class="secondary" id="guard">防御態勢</button><button class="secondary" id="potion">🧪 回復薬</button></div><p id="role" class="muted">部屋を選ぶと戦闘が始まる。</p></section>
-<section class="panel"><h2>📜 冒険ログ</h2><div class="log" id="log"><p>迷宮の入口に立った。慎重に進もう。</p></div></section>
-</div><div>
-<section class="panel"><h2>🧙 ステータス・装備</h2><div id="equipment" class="muted"></div><h2 style="margin-top:14px">✨ 習得スキル</h2><div id="skills" class="muted">まだスキルはない。</div></section>
-<section class="panel"><h2>📖 役一覧</h2><div class="muted">ファイブカード 36<br>フォーカード 27<br>フルハウス 23<br>ストレート 21<br>スリーカード 17<br>ツーペア 13<br>ワンペア 9<br>ハイカード 5<br><br>※攻撃値は装備・スキルで増加。</div></section>
-<section class="panel"><h2>🎯 冒険の目標</h2><div class="muted">10階層のボスを倒せ！5階と10階には強敵。階層が深いほど敵のHPと攻撃力が上昇する。部屋の種類は冒険ごとに変化する。</div></section>
-</div></div></main>
-<div class="modalbg" id="modalbg"><div class="modal"><h2 id="mtitle"></h2><div id="mbody"></div><div class="actions" style="margin-top:12px"><button id="mclose">閉じる</button></div></div></div>
+<div class="grid"><section class="panel">
+<h2 id="sceneTitle">探索ルート</h2>
+<div id="mapArea"><p class="muted">ルートダイスで左右の道を選ぼう。1〜3は左、4〜6は右。</p><div id="map" class="map"></div><div id="routeOptions" class="route-options"></div><div class="actions"><button class="primary" id="routeBtn" onclick="rollRoute()">🎲 ルートダイスを振る</button></div></div>
+<div id="battleArea" class="hidden">
+ <div class="enemy"><canvas id="enemySprite" class="sprite" width="32" height="32"></canvas><div style="flex:1"><b id="enemyName">敵</b><div class="meter"><span>敵HP</span><b id="enemyHpText">0 / 0</b></div><div class="bar"><div class="fill ehp" id="enemyHpBar"></div></div><p class="muted" id="intent">次の行動：---</p><div id="enemyTags"></div></div></div>
+ <div class="meter"><b>あなたのHP</b><b id="playerHpText">100 / 100</b></div><div class="bar"><div class="fill hp" id="playerHpBar"></div></div><div class="meter"><b>あなたのMP</b><b id="playerMpText">30 / 40</b></div><div class="bar"><div class="fill mp" id="playerMpBar"></div></div>
+ <h3 style="margin:12px 0 3px">5個のサイコロ</h3><p class="muted" style="margin:3px 0">合計3回（最初の1回＋振り直し2回）。サイコロをタップしてキープ。</p><div class="dice-row" id="dice"></div><p id="handInfo" class="muted">役：まだ判定されていません</p>
+ <div class="actions"><button class="primary" id="rollDiceBtn" onclick="rollAttack()">🎲 ダイスを振る</button><button class="good" id="attackBtn" onclick="resolveAttack()" disabled>⚔️ 攻撃を確定</button><button onclick="usePotion()">🧪 HP薬（<span id="battlePotions">2</span>）</button><button onclick="useMpItem()">🔷 MP回復</button><button onclick="showMagic()">✨ 魔法</button></div>
+</div><div id="eventArea" class="hidden"></div><div id="shopArea" class="hidden"></div>
+</section><section class="panel"><h2>📜 冒険ログ</h2><div class="log" id="log"></div><h2 style="margin-top:13px">🎒 装備・能力・魔法</h2><div id="quickItems" class="items"></div></section></div>
+<div class="footer"><span id="saveStatus">自動セーブ：有効</span> ／ 全30部屋／5部屋ごとにボス／3部屋ごとにショップ到着ボーナス+20／通常探索は敵ルート確定</div></main>
+<div id="modal" class="modal hidden"><div><div class="modalhead"><h2 id="modalTitle">一覧</h2><button onclick="closeModal()">閉じる ✕</button></div><div id="modalBody"></div></div></div>
 <script>
-const $=x=>document.getElementById(x), faces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
-const skillPool=[
- {name:"精密な一撃",desc:"ワンペア以上の攻撃 +4",id:"pair",apply:s=>s.skills.pair=true},
- {name:"幸運の連鎖",desc:"ツーペア以上ならコイン+2",id:"luck",apply:s=>s.skills.luck=true},
- {name:"鉄壁",desc:"防御態勢の軽減 +4",id:"wall",apply:s=>s.skills.wall=true},
- {name:"吸血の刃",desc:"攻撃後、与ダメージの10%回復（最大5）",id:"vamp",apply:s=>s.skills.vamp=true},
- {name:"連撃",desc:"スリーカード以上の攻撃 +7",id:"triple",apply:s=>s.skills.triple=true},
- {name:"幸運の手",desc:"振り直し回数 +1",id:"reroll",apply:s=>s.skills.reroll=true},
- {name:"守護の紋章",desc:"最大HP +12",id:"hp",apply:s=>{s.maxHp+=12;s.hp+=12}},
- {name:"コインの目利き",desc:"戦闘報酬コイン +50%",id:"rich",apply:s=>s.skills.rich=true}
+'use strict';
+const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),roll=()=>rand(6)+1,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const dieFaces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+const S={room:0,coins:15,hp:150,maxHp:150,atk:0,def:0,crit:0,mp:30,maxMp:40,potions:2,mpVials:1,mpPotions:0,mpCrystals:0,enemy:null,phase:'route',dice:[1,1,1,1,1],kept:[false,false,false,false,false],rolls:0,busy:false,hand:null,inventory:[],abilities:[],magic:[],routes:null,routePick:null,pendingShop:false,shopRewards:[],playerStatus:{poison:0,weak:0,wall:0,atkUp:0},turn:0};
+const spellBook=[
+ {id:'fire',name:'ファイア',icon:'🔥',power:20,cost:8,desc:'敵に炎属性ダメージ',kind:'damage'},
+ {id:'thunder',name:'サンダー',icon:'⚡',power:25,cost:12,desc:'敵に雷属性ダメージ（通常の3倍火力）',kind:'damage'},
+ {id:'powerup',name:'ブレイブ',icon:'⚔️',power:0,cost:14,desc:'2ターンの間、攻撃力+10',kind:'atkUp'},
+ {id:'freeze',name:'フリーズ',icon:'❄️',power:5,cost:10,desc:'敵にダメージ＋2ターン凍結',kind:'freeze'},
+ {id:'wall',name:'アイアンウォール',power:0,cost:12,icon:'🧱',desc:'2ターンの間、受ける攻撃を80%軽減',kind:'wall'},
+ {id:'heal',name:'ヒール',power:0,cost:15,icon:'💚',desc:'HPを35回復',kind:'heal'},
+ {id:'greater',name:'グレーターヒール',power:0,cost:25,icon:'🌿',desc:'HPを75回復',kind:'healbig'},
+ {id:'weak',name:'ウィークネス',power:0,cost:12,icon:'⬇️',desc:'敵の攻撃力を2ターン低下',kind:'weak'},
+ {id:'break',name:'アーマーブレイク',power:0,cost:12,icon:'💥',desc:'敵の防御を2ターン破壊',kind:'break'},
+ {id:'stun',name:'スタン',power:0,cost:15,icon:'💫',desc:'敵の次の行動を1回止める',kind:'stun'},
+ {id:'poison',name:'ポイズン',power:0,cost:10,icon:'☠️',desc:'敵を毒状態にし、2ターン継続ダメージ',kind:'poison'},
+ {id:'gamble',name:'ギャンブル',power:9999,cost:30,icon:'🎰',desc:'成功率1/3で敵に9999ダメージ。失敗率2/3で自分に9999ダメージ',kind:'gamble'}
 ];
-const gearPool=[
- {name:"旅人の短剣",desc:"攻撃 +3",atk:3,def:0,cost:12},{name:"守護の盾",desc:"防御 +3",atk:0,def:3,cost:12},
- {name:"ルーンブレード",desc:"攻撃 +7",atk:7,def:0,cost:26},{name:"竜鱗の鎧",desc:"防御 +6",atk:0,def:6,cost:26},
- {name:"星屑の指輪",desc:"攻撃 +4 / 防御 +2",atk:4,def:2,cost:32},
- {name:"狩人の弓",desc:"攻撃 +5",atk:5,def:0,cost:19},{name:"鉄壁の胸当て",desc:"防御 +5",atk:0,def:5,cost:20},
- {name:"古代の腕輪",desc:"攻撃 +2 / 防御 +4",atk:2,def:4,cost:25},{name:"炎のペンダント",desc:"攻撃 +9",atk:9,def:0,cost:35},
- {name:"月光のマント",desc:"防御 +8",atk:0,def:8,cost:34},{name:"冒険者の護符",desc:"攻撃 +3 / 防御 +3",atk:3,def:3,cost:27}
+const itemPool=[
+ {id:'sword',name:'鉄の剣',icon:'🗡️',type:'atk',v:3,price:24,desc:'攻撃力+3'},
+ {id:'shield',name:'守りの盾',icon:'🛡️',type:'def',v:2,price:22,desc:'防御力+2'},
+ {id:'charm',name:'幸運のお守り',icon:'🍀',type:'crit',v:5,price:38,desc:'クリティカル率+5%'},
+ {id:'hpPotion',name:'大ポーション',icon:'🧪',type:'potion',v:2,price:20,desc:'HP薬+2'},
+ {id:'ring',name:'古代の指輪',icon:'💍',type:'hp',v:15,price:34,desc:'最大HP+15'},
+ {id:'manaRing',name:'魔力の指輪',icon:'🔮',type:'maxmp',v:10,price:32,desc:'最大MP+10'},
+ {id:'staff',name:'魔力の杖',icon:'🪄',type:'magic',v:1,price:40,desc:'ランダムな魔法を習得'},
+ {id:'mpSmall',name:'魔力の小瓶',icon:'🔹',type:'mpitem',v:1,price:14,desc:'MP薬+1（MPを10回復）'},
+ {id:'mpLarge',name:'魔力の薬',icon:'🧿',type:'mpbig',v:1,price:28,desc:'強力MP薬+1（MPを25回復）'},
+ {id:'mpCrystal',name:'魔力の結晶',icon:'💠',type:'mpfull',v:1,price:48,desc:'MP結晶+1（MPを全回復）'}
 ];
-let G;
-function rnd(n){let a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
-function rollDie(){return rnd(6)+1}
-function log(t,c=""){let p=document.createElement("p");p.textContent=t;p.className=c;$("log").prepend(p)}
-function init(){
- G={floor:1,maxFloor:10,hp:50,maxHp:50,coins:12,diceN:5,atk:0,def:0,potions:2,skills:{},gear:[],rooms:[],routeStep:0,routePending:true,roomIndex:-1,enemy:null,rolls:0,dice:[],kept:[],guarding:false,combat:false,dead:false,won:false,usedRooms:0};
- makeMap();render();log("新しい冒険が始まった。部屋を選ぼう。","gold");
+const rarePool=[
+ {id:'dragonArmor',name:'竜鱗の鎧',icon:'🐉',type:'def',v:5,desc:'防御力+5'},
+ {id:'deathBlade',name:'死神の刃',icon:'⚔️',type:'atk',v:8,desc:'攻撃力+8'},
+ {id:'stardust',name:'星屑の護符',icon:'🌟',type:'crit',v:10,desc:'クリティカル率+10%'},
+ {id:'phoenix',name:'不死鳥の羽',icon:'🪶',type:'revive',v:1,desc:'一度だけHP1で復活'},
+ {id:'manaCore',name:'魔力の核',icon:'💠',type:'maxmp',v:20,desc:'最大MP+20'}
+];
+const abilityPool=[
+ {id:'vamp',name:'吸血',icon:'🩸',desc:'通常攻撃成功時HPを5回復',kind:'vamp'},
+ {id:'wallpass',name:'鉄壁',icon:'🧱',desc:'受けるダメージを3軽減',kind:'wall'},
+ {id:'luck',name:'幸運',icon:'🍀',desc:'イベントのコイン報酬+5',kind:'luck'},
+ {id:'critmaster',name:'会心の極意',icon:'💥',desc:'クリティカル率+5%',kind:'crit'}
+];
+const eventDeck=[
+ {name:'幸運の泉',desc:'泉が淡く光っている。HPを回復した。',run:()=>{let n=35;S.hp=Math.min(S.maxHp,S.hp+n);return `HPが${n}回復！`}},
+ {name:'古びた宝箱',desc:'中にはコインが残っていた。',run:()=>{let n=18+bonusCoins();S.coins+=n;return `コイン+${n}！`}},
+ {name:'旅人の落とし物',desc:'使えそうな道具を見つけた。',run:()=>{S.potions++;return 'HP薬を1個入手！'}},
+ {name:'魔力の泉',desc:'青い光がMPを満たしていく。',run:()=>{let n=18;S.mp=Math.min(S.maxMp,S.mp+n);return `MPが${n}回復！`}},
+ {name:'結晶の祭壇',desc:'貴重な魔力の結晶が置かれている。',run:()=>{S.mpCrystals++;return '魔力の結晶を1個入手！'}},
+ {name:'古代の祭壇',desc:'祭壇から古い力が流れ込む。',run:()=>{let a=abilityPool[rand(abilityPool.length)];giveAbility(a);return `${a.icon}${a.name}を獲得！`}},
+ {name:'迷い霊',desc:'霊が魔法の知識を授けてくれた。',run:()=>`魔法「${learnRandomSpell()}」を習得！`},
+ {name:'奇妙なキノコ',desc:'食べると何かが起こりそうだ。',run:()=>{let r=rand(3);if(r===0){S.hp=Math.max(1,S.hp-15);return '毒キノコだった！HP-15。'}if(r===1){S.hp=Math.min(S.maxHp,S.hp+30);return '元気が出た！HP+30。'}S.mp=Math.min(S.maxMp,S.mp+15);return '魔力が湧いた！MP+15。'}},
+ {name:'運命のルーレット',desc:'運命が転がる……',run:()=>{let r=rand(4);if(r===0){S.coins+=40;return '大当たり！コイン+40。'}if(r===1){S.hp=Math.min(S.maxHp,S.hp+45);return '回復！HP+45。'}if(r===2){S.mp=Math.min(S.maxMp,S.mp+25);return '魔力回復！MP+25。'}S.hp=Math.max(1,S.hp-20);return 'ハズレ……HP-20。'}},
+ {name:'隠し部屋',desc:'壁の裏から宝物を発見した。',run:()=>{if(Math.random()<.35){let a=rarePool[rand(rarePool.length)];applyItem(a);return `レアアイテム ${a.name} を発見！`}S.coins+=25;return 'コイン+25！'}},
+ {name:'冒険者の野営地',desc:'残された荷物を調べた。',run:()=>{S.hp=Math.min(S.maxHp,S.hp+20);S.mp=Math.min(S.maxMp,S.mp+10);return 'HP+20、MP+10。'}},
+ {name:'落石注意',desc:'天井から石が落ちてきた！',run:()=>{let n=12;S.hp=Math.max(1,S.hp-n);return `HP-${n}。気をつけよう。`}}
+];
+function log(t){let p=document.createElement('p');p.innerHTML=t;$('log').prepend(p);saveGame(false)}
+function bonusCoins(){return S.abilities.some(a=>a.kind==='luck')?5:0}
+function show(which){['mapArea','battleArea','eventArea','shopArea'].forEach(id=>$(id).classList.toggle('hidden',id!==which))}
+function update(){ $('roomStat').textContent=`${S.room} / 30`;$('coins').textContent=S.coins;$('atk').textContent=S.atk;$('def').textContent=S.def;$('crit').textContent=S.crit+'%';$('potions').textContent=S.potions;$('mpStat').textContent=`${S.mp} / ${S.maxMp}`;$('battlePotions').textContent=S.potions;if(S.enemy){$('playerHpText').textContent=`${S.hp} / ${S.maxHp}`;$('playerHpBar').style.width=(S.hp/S.maxHp*100)+'%';$('playerMpText').textContent=`${S.mp} / ${S.maxMp}`;$('playerMpBar').style.width=(S.mp/S.maxMp*100)+'%'}$('quickItems').innerHTML=[...S.inventory,...S.abilities,...S.magic.map(m=>({name:m.name+' Lv.'+m.level,icon:m.icon,desc:'魔法'}))].slice(0,12).map(x=>`<div class="item">${x.icon||'✦'} <b>${x.name}</b><span class="muted">${x.desc||''}</span></div>`).join('')||'<div class="muted">まだ装備・能力はありません。</div>';saveGame(false)}
+const SAVE_KEY='dice_dungeon_save_v2';
+let restoringSave=false;
+function saveGame(manual=false){
+ if(restoringSave||S.busy)return;
+ try{
+  const areas=['mapArea','battleArea','eventArea','shopArea'];
+  const data={state:S,sceneTitle:$('sceneTitle').textContent,log:$('log').innerHTML,areas:Object.fromEntries(areas.map(id=>[id,{html:$(id).innerHTML,hidden:$(id).classList.contains('hidden')}]))};
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+  const el=$('saveStatus');if(el)el.textContent='自動セーブ：保存済み';
+ }catch(e){const el=$('saveStatus');if(el)el.textContent='自動セーブ不可（ブラウザ設定を確認）'}
 }
-function makeMap(){
- let types=["battle","battle","elite","treasure","event","event","event","rest"];
- G.rooms=[];G.routeStep=0;G.routePending=true;
- for(let i=0;i<4;i++){
-  let left=types[rnd(types.length)],right=types[rnd(types.length)];
-  if(i===3&&G.floor%5===0){left="boss";right="boss"}
-  else if(i===3){if(left==="boss")left="elite";if(right==="boss")right="elite"}
-  G.rooms.push({left:{type:left},right:{type:right},chosen:null,done:false});
- }
+function restoreSavedGame(showMessage=false){
+ let data;try{data=JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){data=null}
+ if(!data||!data.state){if(showMessage)alert('セーブデータが見つかりません。');return false}
+ restoringSave=true;
+ try{
+  Object.assign(S,data.state);S.busy=false;
+  $('sceneTitle').textContent=data.sceneTitle||'冒険を再開';$('log').innerHTML=data.log||'';
+  for(const id of ['mapArea','battleArea','eventArea','shopArea']){let a=data.areas?.[id];if(a){$(id).innerHTML=a.html;$(id).classList.toggle('hidden',!!a.hidden)}}
+  update();
+  if(S.enemy){drawSprite(S.enemy.trait);drawEnemy();drawDice();$('playerHpText').textContent=`${S.hp} / ${S.maxHp}`;$('playerMpText').textContent=`${S.mp} / ${S.maxMp}`;$('playerHpBar').style.width=(S.hp/S.maxHp*100)+'%';$('playerMpBar').style.width=(S.mp/S.maxMp*100)+'%'}
+  if(S.phase==='route'){$('routeBtn').disabled=false;$('routeBtn').textContent='🎲 ルートダイスを振る'}
+  if(showMessage)log('セーブデータから冒険を再開した！');
+  const el=$('saveStatus');if(el)el.textContent='自動セーブ：保存データを読込済み';
+  return true;
+ }catch(e){console.error(e);if(showMessage)alert('セーブデータを読み込めませんでした。');return false}
+ finally{restoringSave=false}
 }
-function typeName(t){return ({battle:"通常戦",elite:"強敵",treasure:"宝箱",shop:"ショップ",event:"イベント",rest:"休息",boss:"ボス"})[t]}
-function iconFor(t){return ({battle:"⚔️",elite:"💀",treasure:"🎁",shop:"🛒",event:"❔",rest:"🔥",boss:"🐉"})[t]}
-function openRoom(i){
- if(G.combat||G.dead||G.won||G.rooms[i].done||!G.rooms[i].chosen)return;
- G.roomIndex=i;let stage=G.rooms[i],room=stage.chosen;room.done=true;G.usedRooms++;
- G.routePending=false;
- $("roomDesc").textContent=(stage.side==="left"?"左ルート":"右ルート")+"を進んだ！ "+typeName(room.type)+"の部屋";
- if(room.type==="battle"||room.type==="elite"||room.type==="boss"){
-  let mult=1+(G.floor-1)*.24+(room.type==="elite"?.45:room.type==="boss"?1.2:0);
-  let base=room.type==="boss"?34:room.type==="elite"?19:11;
-  G.enemy={name:room.type==="boss"?"深淵の守護竜":room.type==="elite"?"迷宮の騎士":(["スライム","洞窟コウモリ","石像兵","毒キノコ"][rnd(4)]),icon:room.type==="boss"?"🐉":room.type==="elite"?"🛡️":["🟢","🦇","🗿","🍄"][rnd(4)],maxHp:Math.round(base*mult),hp:Math.round(base*mult),atk:Math.max(3,Math.round((room.type==="boss"?10:room.type==="elite"?7:4)*(1+(G.floor-1)*.13))),intent:rnd(3)};
-  G.combat=true;resetDice();log(G.enemy.name+"が現れた！","bad");
- }else if(room.type==="treasure"){let c=8+rnd(13)+G.floor;G.coins+=c;let reward=rnd(3);if(reward===0){G.potions++;log("宝箱！ "+c+"コインと回復薬を獲得！","gold")}else if(reward===1){G.atk+=3;log("宝箱！ "+c+"コインと攻撃+3を獲得！","gold")}else{G.def+=2;log("宝箱！ "+c+"コインと防御+2を獲得！","gold")}roomDone();}
- else if(room.type==="shop"){shopRoom()}
- else if(room.type==="rest"){let n=Math.min(G.maxHp-G.hp,12+G.floor);G.hp+=n;log("焚き火でHPが"+n+"回復した。","good");roomDone()}
- else if(room.type==="event"){eventRoom()}
- render();
-}
-function rollRoute(){
- if(!G.routePending||G.combat||G.dead||G.won||G.routeStep>=G.rooms.length)return;
- let n=rollDie(),side=n<=3?"left":"right",stage=G.rooms[G.routeStep];
- stage.chosen=stage[side];stage.side=side;G.routePending=false;
- log("ルートサイコロ："+n+"！ "+(side==="left"?"左ルート":"右ルート")+"に進む！","gold");
- openRoom(G.routeStep);render();
-}
-function resetDice(){G.rolls=0;G.dice=Array(G.diceN).fill(0);G.kept=Array(G.diceN).fill(false);G.guarding=false}
-function counts(){let c={};G.dice.forEach(v=>{if(v)c[v]=(c[v]||0)+1});return Object.values(c).sort((a,b)=>b-a)}
-function evaluate(){if(G.dice.some(v=>!v))return {name:"未完成",d:0,tier:0};let c=counts(),u=[...new Set(G.dice)].sort((a,b)=>a-b),n=G.diceN;
- if(c[0]===n)return{name:"ファイブカード",d:36+(n-5)*9,tier:7};
- if(c[0]===n-1&&n>=4)return{name:"フォーカード",d:27+(n-5)*7,tier:6};
- if(c[0]===3&&c[1]===2&&n===5)return{name:"フルハウス",d:23,tier:5};
- if(u.length===n&&u[u.length-1]-u[0]===n-1)return{name:"ストレート",d:21+(n-5)*5,tier:5};
- if(c[0]>=3)return{name:"スリーカード",d:17+(c[0]-3)*4,tier:4};
- if(c[0]===2&&c[1]===2)return{name:"ツーペア",d:13,tier:3};
- if(c[0]===2)return{name:"ワンペア",d:9,tier:2};
- return{name:"ハイカード",d:5,tier:1}}
-function render(){
- $("floor").textContent=G.floor+"/10";$("hp").textContent=G.hp+"/"+G.maxHp;$("coins").textContent=G.coins;$("diceCount").textContent="5個";$("attackStat").textContent=G.atk;$("defStat").textContent=G.def;
- $("map").innerHTML="";
- G.rooms.forEach((r,i)=>{
-  let wrap=document.createElement("div");
-  wrap.style.cssText="grid-column:span 1;display:flex;flex-direction:column;gap:5px;align-items:stretch";
-  let label=document.createElement("div");label.className="muted";label.style.textAlign="center";label.textContent="分岐 "+(i+1);wrap.append(label);
-  ["left","right"].forEach(side=>{
-   let node=document.createElement("div"),data=r[side];
-   node.className="room"+(r.chosen===data?" current":"")+(r.done?" done":"");
-   node.style.cssText="min-height:52px;padding:7px 2px";
-   node.innerHTML=(side==="left"?"↙ ":"↘ ")+iconFor(data.type)+"<br>"+typeName(data.type);
-   if(r.chosen===data)node.style.border="2px solid var(--gold)";
-   wrap.append(node);
-  });
-  let state=document.createElement("div");state.className="muted";state.style.textAlign="center";state.textContent=r.done?"通過済み":i===G.routeStep?"現在地":"未到達";wrap.append(state);
-  $("map").append(wrap);
- });
- $("routeRoll").disabled=G.combat||G.dead||G.won||!G.routePending||G.routeStep>=G.rooms.length;
- $("equipment").innerHTML="<b>攻撃：</b>"+G.atk+"　<b>防御：</b>"+G.def+"<br><b>回復薬：</b>"+G.potions+"<br>"+(G.gear.length?G.gear.map(x=>'<span class="tag">'+x+'</span>').join(""):"装備なし");
- $("skills").innerHTML=Object.keys(G.skills).length?skillPool.filter(s=>G.skills[s.id]).map(s=>'<div class="skill"><b>'+s.name+'</b><br>'+s.desc+'</div>').join(""):"まだスキルはない。";
- if(G.enemy){$("enemyIcon").textContent=G.enemy.icon;$("enemyName").textContent=G.enemy.name;$("enemyHP").textContent="HP "+Math.max(0,G.enemy.hp)+"/"+G.enemy.maxHp;$("enemyBar").style.width=Math.max(0,G.enemy.hp/G.enemy.maxHp*100)+"%";$("enemyIntent").textContent="予告："+(G.enemy.intent===0?"通常攻撃":G.enemy.intent===1?"強攻撃（次の被害+4）":"防御姿勢（次の攻撃を軽減）")}else{$("enemyIcon").textContent="🕯️";$("enemyName").textContent="探索中";$("enemyHP").textContent="部屋を選択";$("enemyBar").style.width="0%";$("enemyIntent").textContent="";}
- $("dice").innerHTML="";G.dice.forEach((v,i)=>{let b=document.createElement("button");b.className="die"+(G.kept[i]?" kept":"");b.textContent=v?faces[v]:"·";b.disabled=!G.combat||G.rolls===0||G.rolls>=3+(G.skills.reroll?1:0);b.onclick=()=>{G.kept[i]=!G.kept[i];render()};$("dice").append(b)});
- $("roll").disabled=!G.combat||G.rolls>=3+(G.skills.reroll?1:0);$("attack").disabled=!G.combat||G.rolls===0;$("guard").disabled=!G.combat||G.rolls===0;$("potion").disabled=G.potions<=0||G.hp===G.maxHp||G.dead||G.won;
- $("turnLabel").textContent=G.combat?"・ロール "+G.rolls+"/"+(3+(G.skills.reroll?1:0)):"";
- if(G.combat&&G.rolls>0){let r=evaluate();$("role").textContent="現在の役："+r.name+" ／ 基本攻撃 "+r.d+"（装備・能力補正あり）"}else $("role").textContent=G.combat?"サイコロを振って役を作ろう。":"部屋を選ぶとイベントが始まる。";
-}
-function roll(){if(!G.combat)return;for(let i=0;i<G.diceN;i++)if(!G.kept[i])G.dice[i]=rollDie();G.rolls++;log(G.rolls+"回目： "+G.dice.join("・"));render()}
-function enemyTurn(){
- if(!G.enemy||G.enemy.hp<=0)return;let dmg=G.enemy.atk+(G.enemy.intent===1?4:0);
- if(G.enemy.intent===2)dmg=Math.max(1,dmg-2);
- if(G.guarding)dmg=Math.max(0,dmg-(6+G.def+(G.skills.wall?4:0)));else dmg=Math.max(0,dmg-G.def);
- G.hp-=dmg;log("敵の攻撃！ "+dmg+"ダメージを受けた。",dmg?"bad":"good");
- G.enemy.intent=rnd(3);G.guarding=false;
- if(G.hp<=0){G.hp=0;G.dead=true;showEnd(false);return}
- resetDice();render();
-}
-function attack(){if(!G.combat||!G.rolls)return;for(let i=0;i<G.diceN;i++)if(!G.dice[i])G.dice[i]=rollDie();let r=evaluate(),d=r.d+G.atk;
- if(r.tier>=2&&G.skills.pair)d+=4;if(r.tier>=4&&G.skills.triple)d+=7;
- if(G.skills.luck&&r.tier>=3){G.coins+=2;log("幸運の連鎖：コイン+2","gold")}
- G.enemy.hp-=d;log(r.name+"！ "+d+"ダメージ！","good");
- if(G.skills.vamp){let heal=Math.min(5,Math.floor(d*.1),G.maxHp-G.hp);G.hp+=heal;if(heal)log("吸血の刃でHP+"+heal,"good")}
- if(G.enemy.hp<=0){let reward=Math.round((5+G.floor*3)*(G.skills.rich?1.5:1));G.coins+=reward;G.combat=false;log(G.enemy.name+"を撃破！ "+reward+"コイン獲得。","gold");if(G.floor===10&&G.enemy.name==="深淵の守護竜"){G.won=true;showEnd(true);return}roomDone();render();return}
- enemyTurn();
-}
-function guard(){if(!G.combat||!G.rolls)return;G.guarding=true;log("防御態勢！次の敵の攻撃を大きく軽減する。","good");enemyTurn()}
-function roomDone(){
- G.combat=false;G.enemy=null;G.rolls=0;G.dice=[];G.kept=[];
- G.routeStep++;
- if(G.routeStep>=G.rooms.length){
-  if(G.floor===10){G.dead=true;showEnd(false);return}
-  log("階層 "+G.floor+" を突破！階層間の補給ショップが開いた。","gold");
-  shopRoom(advanceFloor);
- }else{
-  G.routePending=true;G.roomIndex=-1;
-  $("roomDesc").textContent="次の分岐に到着！ルートサイコロを振ろう。";
- }
- render();
-}
-function advanceFloor(){
- G.floor++;makeMap();G.roomIndex=-1;
- log("階層 "+G.floor+" に到達！新しい分岐ルートが現れた。","gold");
- if(G.floor%5===0)log("強敵が潜んでいる気配がする……","bad");
- $("roomDesc").textContent="補給完了。次の階層へ進もう！";
- render();
-}
-function modal(title,html){$("mtitle").textContent=title;$("mbody").innerHTML=html;$("modalbg").style.display="grid"}
-function closeModal(){$("modalbg").style.display="none"}
-$("mclose").onclick=closeModal;
-function shopRoom(onExit=()=>roomDone()){
- // 店に入った時だけ品ぞろえを抽選。購入後も同じ品ぞろえを保ち、所持装備は置き換えない。
- let stock=gearPool.slice();
- for(let i=stock.length-1;i>0;i--){let j=rnd(i+1);[stock[i],stock[j]]=[stock[j],stock[i]];}
- stock=stock.slice(0,4);
- stock.push({name:"回復薬",desc:"ポーション+1",atk:0,def:0,cost:7,kind:"potion"});
- let extra=[{name:"攻撃の護符",desc:"攻撃 +4",atk:4,def:0,cost:20},{name:"守りの護符",desc:"防御 +4",atk:0,def:4,cost:20},{name:"生命の雫",desc:"最大HP +8",atk:0,def:0,cost:18,kind:"vitality"},{name:"大回復薬",desc:"HPを25回復",atk:0,def:0,cost:13,kind:"heal"}];
- stock.push(extra[rnd(extra.length)]);
- function draw(){
-  let html='<p class="muted">所持コイン：'+G.coins+'<br>品ぞろえはショップごとに変わる。購入した装備は失われない。</p>';
-  stock.forEach((x,i)=>html+='<div class="shoprow"><div><b>'+x.name+'</b><br><small>'+x.desc+' ・ '+x.cost+'コイン</small></div><button onclick="buyItem('+i+')" '+(G.coins<x.cost?'disabled':'')+'>購入</button></div>');
-  html+='<button class="green" onclick="finishRoom()">店を出る</button>';modal("🛒 迷宮のショップ",html);
- }
- draw();
- window.buyItem=i=>{let x=stock[i];if(!x||G.coins<x.cost)return;G.coins-=x.cost;
-  if(x.kind==="potion")G.potions++;
-  else if(x.kind==="vitality"){G.maxHp+=8;G.hp+=8;G.gear.push(x.name)}
-  else if(x.kind==="heal"){let h=Math.min(25,G.maxHp-G.hp);G.hp+=h;log(x.name+"を購入して使用！HP+"+h,"good")}
-  else{G.atk+=x.atk;G.def+=x.def;G.gear.push(x.name)}
-  if(x.kind!=="heal"&&x.kind!=="potion")log(x.name+"を購入！装備は冒険終了まで保持される。","gold");
-  else if(x.kind==="potion")log("回復薬を購入！","good");
-  draw();render();
- };
- window.finishRoom=()=>{closeModal();onExit();};
-}
-function eventRoom(){
- let n=rnd(4),html="";
- if(n===0)html='<p>古い祭壇がある。何かを捧げれば力を得られそうだ。</p><button class="choice" onclick="eventPick(0)">HPを8失い、攻撃+5</button><button class="choice" onclick="eventPick(1)">コイン10枚を得る</button>';
- else if(n===1)html='<p>旅の鍛冶師が装備を強化してくれる。</p><button class="choice" onclick="eventPick(2)">コイン12枚で攻撃+4</button><button class="choice" onclick="eventPick(6)">コイン12枚で防御+4</button><button class="choice" onclick="eventPick(3)">断る</button>';
- else if(n===2)html='<p>不思議な泉が湧いている。</p><button class="choice" onclick="eventPick(4)">最大HPを5増やして全回復</button><button class="choice" onclick="eventPick(3)">立ち去る</button>';
- else html='<p>宝箱の鍵が壊れている。運試しをする？</p><button class="choice" onclick="eventPick(5)">開ける（成功で大金、失敗でHP減少）</button><button class="choice" onclick="eventPick(3)">やめておく</button>';
- modal("❔ 不思議なイベント",html);
- window.eventPick=k=>{if(k===0&&G.hp>8){G.hp-=8;G.atk+=5;log("祭壇の力で攻撃+5、HP-8","gold")}else if(k===1){G.coins+=10;log("コイン+10","gold")}else if(k===2&&G.coins>=12){G.coins-=12;G.atk+=4;log("鍛冶師の強化で攻撃+4！","gold")}else if(k===6&&G.coins>=12){G.coins-=12;G.def+=4;log("鍛冶師の強化で防御+4！","good")}else if(k===4){G.maxHp+=5;G.hp=G.maxHp;log("最大HP+5、全回復！","good")}else if(k===5){if(rnd(2)){G.coins+=25+G.floor*2;log("大当たり！コイン獲得","gold")}else{G.hp=Math.max(1,G.hp-8);log("罠だった！HP-8","bad")}}else log("何も起こらなかった。");closeModal();roomDone();render()};
-}
-function showEnd(win){modal(win?"🏆 深淵を制覇！":"冒険終了",'<p>'+(win?"深淵の守護竜を倒した！迷宮に平和が戻った。":"力尽きてしまった……。")+'</p><p>到達階層：'+G.floor+' / 10<br>サイコロ：5個（固定）<br>攻撃：'+G.atk+' / 防御：'+G.def+'</p><button class="green" onclick="restartRun()">もう一度冒険する</button>');}
-window.restartRun=()=>{closeModal();$("log").innerHTML="";init()};
-$("routeRoll").onclick=rollRoute;$("roll").onclick=roll;$("attack").onclick=attack;$("guard").onclick=guard;
-$("potion").onclick=()=>{if(G.potions>0&&G.hp<G.maxHp){G.potions--;let h=Math.min(15,G.maxHp-G.hp);G.hp+=h;log("回復薬でHP+"+h,"good");render()}};
-$("newRun").onclick=()=>{if(confirm("今の冒険を終了して最初から始める？")){$("log").innerHTML="";init()}};
-init();
+function restartGame(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}location.reload()}
+function drawMap(){let html='';for(let i=1;i<=30;i++){let boss=i%5===0;html+=`<div class="node ${i<=S.room?'done':''} ${i===S.room+1?'current':''}">${i}${boss?' 👑':''}<br>${i<=S.room?'済':boss?'BOSS':'探索'}</div>`}$('map').innerHTML=html}
+function routeType(){let pool=['battle','battle','battle','elite','treasure','rest'];return pool[rand(pool.length)]}
+function routeLabel(t){return ({battle:'通常ルート',elite:'危険なルート',treasure:'宝箱ルート',rest:'休息ルート',boss:'ボスルート'})[t]||t}
+function routeDesc(t){return ({battle:'敵との戦闘。コインと経験を得られる。',elite:'強敵との戦闘。報酬コインとレア獲得率が高い。',treasure:'敵はいない。コインやアイテムを獲得。',rest:'敵はいない。HPとMPを回復。',boss:'強力なボスとの戦闘。'})[t]||''}
+function prepareRoute(){S.phase='route';let next=S.room+1;if(next%5===0){S.routes={left:'boss',right:'boss'}}else{let utility=Math.random()<.30?(Math.random()<.5?'treasure':'rest'):(Math.random()<.5?'elite':'battle');S.routes={left:'battle',right:utility};if(Math.random()<.5)S.routes={left:utility,right:'battle'};}drawMap();$('sceneTitle').textContent=`探索ルート — ${next}部屋目`;$('routeOptions').innerHTML=`<div class="route-card"><b>⬅ 左：${routeLabel(S.routes.left)}</b><span class="muted">${routeDesc(S.routes.left)}</span></div><div class="route-card"><b>右：${routeLabel(S.routes.right)} ➡</b><span class="muted">${routeDesc(S.routes.right)}</span></div><p class="muted" style="grid-column:1/-1">通常探索では必ず片方に敵がいる。1〜3で左、4〜6で右。</p>`;$('routeBtn').disabled=false;$('routeBtn').textContent='🎲 ルートダイスを振る';show('mapArea');update()}
+async function rollRoute(){if(S.busy||S.phase!=='route')return;S.busy=true;$('routeBtn').disabled=true;$('routeBtn').textContent='🎲 転がし中…';await new Promise(r=>setTimeout(r,400));let d=roll(),side=d<=3?'left':'right',type=S.routes[side];S.busy=false;log(`ルートダイスは${d}！${side==='left'?'左':'右'}ルート「${routeLabel(type)}」を選択。`);enterRoute(type)}
+function enterRoute(type){S.room++;S.turn=0;log(`<b class="gold">${S.room}部屋目</b>に到達。`);if(type==='boss'){startBattle('boss');return}if(type==='elite'){startBattle('elite');return}if(type==='treasure'){let coins=24+Math.floor(S.room*1.5);S.coins+=coins;let chance=Math.random();let extra='';if(chance<.28){let sp=learnRandomSpell();extra=`魔法「${sp}」も入手！`}else if(chance<.55){S.potions++;extra='HP薬+1！'}log(`宝箱ルート！コイン+${coins}。${extra}`);resolveNonCombatRoom();return}if(type==='rest'){let h=30,m=15;S.hp=Math.min(S.maxHp,S.hp+h);S.mp=Math.min(S.maxMp,S.mp+m);log(`休息ルート！HP+${h}、MP+${m}。`);resolveNonCombatRoom();return}startBattle('normal')}
+function resolveNonCombatRoom(){afterRoomClear(false)}
+function enemyHpBase(){return 200+30*(S.room-1)}
+function chooseEnemyTrait(type){let traits=['guard','swift','mage','regen','counter'];if(type==='boss')return ['guardian','mage','regen'][rand(3)];if(type==='elite')return traits[rand(traits.length)];return traits[rand(traits.length)]}
+function traitName(t){return ({guard:'防御型',swift:'高速型',mage:'魔法型',regen:'再生型',counter:'反撃型',guardian:'守護型'})[t]||'通常型'}
+function startBattle(type){S.rolls=0;S.kept=[false,false,false,false,false];S.dice=[1,1,1,1,1];S.hand=null;S.busy=false;S.playerStatus.weak=0;let boss=type==='boss',elite=type==='elite',trait=chooseEnemyTrait(type);let base=enemyHpBase();let mult=boss?(S.room===30?1.15:1.05):elite?1.03:1;let max=Math.floor(base*mult);let names=boss?(S.room===30?'深淵の終焉竜':`第${S.room/5}の守護者`):elite?'凶暴なエリート':({guard:'石殻の魔物',swift:'疾風の魔物',mage:'魔術師の魔物',regen:'再生する魔物',counter:'反撃の魔物'})[trait];S.enemy={name:names,hp:max,max,atk:boss?7+Math.floor(S.room*.3):elite?6+Math.floor(S.room*.2):4+Math.floor(S.room*.18),type,trait,guarding:trait==='guard'||trait==='guardian',frozen:0,stun:0,weak:0,armorBreak:0,regen:trait==='regen'?Math.ceil(max*.025):0,charge:false,enraged:false};show('battleArea');$('sceneTitle').textContent=boss?`👑 BOSS BATTLE — ${S.room}部屋目`:elite?'☠️ エリート戦':'⚔️ 戦闘';drawSprite(trait);drawEnemy();$('rollDiceBtn').textContent='🎲 最初のダイスを振る';$('rollDiceBtn').disabled=false;$('attackBtn').disabled=true;drawDice();$('handInfo').textContent='役：まだ判定されていません';log(`${S.enemy.name}（${traitName(trait)}）が現れた！ HP ${max}。`);if(boss)log('<b class="gold">ボス戦！</b> 予告を見て魔法や防御を使おう。');update()}
+function drawSprite(kind){let c=$('enemySprite'),ctx=c.getContext('2d');ctx.clearRect(0,0,32,32);let colors={guard:'#9ca3af',swift:'#68d9c0',mage:'#9d70d8',regen:'#61bd6b',counter:'#d45b48',guardian:'#d8ad48'};let col=colors[kind]||'#56d68b';ctx.fillStyle='#0b1422';ctx.fillRect(0,0,32,32);ctx.fillStyle=col;for(let y=7;y<27;y++)for(let x=4;x<28;x++){if(kind==='mage'?(x>8&&x<24&&y>5&&y<25):(x>5&&x<27&&y>8&&y<26))ctx.fillRect(x,y,1,1)}ctx.fillStyle='#fff';ctx.fillRect(10,13,3,3);ctx.fillRect(20,13,3,3);ctx.fillStyle='#111';ctx.fillRect(11,14,1,1);ctx.fillRect(21,14,1,1);ctx.fillStyle='#f4d35e';ctx.fillRect(14,21,5,2)}
+function drawEnemy(){if(!S.enemy)return;$('enemyName').textContent=S.enemy.name;$('enemyHpText').textContent=`${S.enemy.hp} / ${S.enemy.max}`;$('enemyHpBar').style.width=Math.max(0,S.enemy.hp/S.enemy.max*100)+'%';let e=S.enemy,intent=e.stun?'行動不能':e.frozen?'凍結中':e.charge?'強力攻撃を放つ！':e.trait==='mage'?'MP吸収の魔法':e.trait==='swift'?'連続攻撃':e.trait==='regen'?'攻撃＋再生':e.trait==='counter'?'反撃態勢':e.guarding?'防御姿勢（物理ダメージ半減）':'通常攻撃';let estimate=Math.max(1,e.atk-S.def);if(e.charge)estimate=Math.floor(estimate*1.7);$('intent').textContent=`次の行動：${intent}（予想 ${estimate} ダメージ）`;$('enemyTags').innerHTML=[e.guarding?'<span class="tag">防御中</span>':'',e.weak?'<span class="tag">攻撃弱体化</span>':'',e.armorBreak?'<span class="tag">防御破壊</span>':'',e.enraged?'<span class="tag red">怒り状態</span>':''].join('')}
+function drawDice(){$('dice').innerHTML=S.dice.map((d,i)=>`<button type="button" class="die ${S.kept[i]?'keep':''}" onclick="toggleKeep(${i})" ${S.rolls===0||S.busy||S.rolls>=3?'disabled':''} aria-label="サイコロ${i+1} ${d}、${S.kept[i]?'キープ中':'未キープ'}">${dieFaces[d-1]}</button>`).join('');if(S.rolls>0){S.hand=evaluateHand(S.dice);$('handInfo').innerHTML=`役：<b class="gold">${S.hand.name}</b> ／ 基本ダメージ <b>${S.hand.base}</b> ／ 残り振り直し ${Math.max(0,3-S.rolls)}回`}saveGame(false)}
+function toggleKeep(i){if(S.busy||!S.enemy||S.rolls===0||S.rolls>=3)return;S.kept[i]=!S.kept[i];drawDice()}
+async function rollAttack(){if(S.busy||!S.enemy||S.rolls>=3)return;S.busy=true;$('rollDiceBtn').disabled=true;$('attackBtn').disabled=true;[...$('dice').children].forEach((e,i)=>{if(S.rolls===0||!S.kept[i])e.classList.add('rolling')});await new Promise(r=>setTimeout(r,480));S.dice=S.dice.map((d,i)=>(S.rolls===0||!S.kept[i])?roll():d);S.rolls++;S.busy=false;drawDice();$('attackBtn').disabled=false;$('rollDiceBtn').disabled=S.rolls>=3;$('rollDiceBtn').textContent=S.rolls>=3?'振り直し終了':`🎲 振り直す（残り${3-S.rolls}回）`;}
+function evaluateHand(dice){let c={};dice.forEach(d=>c[d]=(c[d]||0)+1);let g=Object.values(c).sort((a,b)=>b-a),u=Object.keys(c).map(Number).sort((a,b)=>a-b);let straight=u.length===5&&(u.every((v,i)=>i===0||v===u[i-1]+1));if(g[0]===5)return{name:'5カード',base:110};if(g[0]===4)return{name:'4カード',base:90};if(g[0]===3&&g[1]===2)return{name:'フルハウス',base:75};if(straight)return{name:'ストレート',base:65};if(g[0]===3)return{name:'3カード',base:50};if(g[0]===2&&g[1]===2)return{name:'2ペア',base:35};if(g[0]===2)return{name:'1ペア',base:20};return{name:'目無し',base:1}}
+function calculateRoleDamage(hand){return hand.base===1?1:hand.base+S.atk+(S.playerStatus.atkUp>0?10:0)}
+async function resolveAttack(){if(S.busy||!S.enemy||S.rolls===0)return;S.busy=true;$('rollDiceBtn').disabled=true;$('attackBtn').disabled=true;let h=evaluateHand(S.dice),baseDamage=calculateRoleDamage(h),crit=Math.random()*100<S.crit,preDefense=crit?baseDamage*2:baseDamage,blocked=0,dmg=preDefense;if(S.enemy.guarding&&!S.enemy.armorBreak){blocked=Math.floor(preDefense*.5);dmg=preDefense-blocked}S.enemy.hp=Math.max(0,S.enemy.hp-dmg);if(S.playerStatus.atkUp>0){S.playerStatus.atkUp--;if(S.playerStatus.atkUp===0)log('ブレイブの効果が切れた。')}$('enemySprite').classList.add(crit?'crit-flash':'attack-flash','hit');setTimeout(()=>$('enemySprite').classList.remove('crit-flash','attack-flash','hit'),550);$('handInfo').innerHTML=`役：<b class="gold">${h.name}</b> ／ 実ダメージ <b>${dmg}</b>`;log(`⚔️ ${h.name}！ 基本${h.base}${h.base===1?'（目無し固定）':`＋攻撃力${S.atk}`} → ${crit?'<b class="gold">クリティカルで2倍！</b> ':''}${blocked?`防御で${blocked}軽減 → `:''}<b class="green">実ダメージ ${dmg}</b>。`);if(S.abilities.some(a=>a.kind==='vamp')&&dmg>0){S.hp=Math.min(S.maxHp,S.hp+5);log('吸血：HP+5。')}drawEnemy();update();if(S.enemy.hp<=0){S.busy=false;winBattle();return}await new Promise(r=>setTimeout(r,400));enemyTurn();if(S.enemy){resetPlayerRoll()}S.busy=false;update()}
+function resetPlayerRoll(){S.rolls=0;S.kept=[false,false,false,false,false];S.dice=[1,1,1,1,1];S.hand=null;$('rollDiceBtn').textContent='🎲 最初のダイスを振る';$('rollDiceBtn').disabled=false;$('attackBtn').disabled=true;$('handInfo').textContent='役：まだ判定されていません';drawDice()}
+function enemyTurn(){let e=S.enemy;if(!e)return;if(e.stun>0){e.stun--;log(`${e.name}はスタンして動けない！`);drawEnemy();return}if(e.frozen>0){e.frozen--;if(Math.random()>=.7){log(`${e.name}は凍結で動けない！（残り${e.frozen}ターン）`);drawEnemy();update();return}else{log(`${e.name}は凍結を振りほどいて行動した！（残り${e.frozen}ターン）`)}}if(e.regen){let n=e.regen;e.hp=Math.min(e.max,e.hp+n);log(`${e.name}は再生！HP+${n}。`)}if(e.poison>0){let pd=12+(S.room>>3);e.hp=Math.max(0,e.hp-pd);e.poison--;log(`${e.name}は毒ダメージ${pd}を受けた。`);if(e.hp<=0){winBattle();return}}let attack=Math.max(1,e.atk-(e.weak?4:0)-(S.abilities.some(a=>a.kind==='wall')?3:0)-S.def);if(e.trait==='counter')attack+=6;if(S.playerStatus.wall>0){attack=Math.ceil(attack*.2);log(`アイアンウォール発動！（残り${S.playerStatus.wall}ターン）攻撃を80%軽減！`)}if(e.enraged)attack=Math.ceil(attack*1.25);if(e.charge){attack=Math.ceil(attack*1.7);e.charge=false}if(e.trait==='swift')attack=Math.ceil(attack*1.35);if(S.playerStatus.weak>0){attack=Math.ceil(attack*.75);S.playerStatus.weak--}if(S.playerStatus.poison>0){S.playerStatus.poison--;S.hp=Math.max(0,S.hp-5);log('毒状態：HP-5。')}if(e.trait==='mage'&&Math.random()<.55){if(Math.random()<.35){S.playerStatus.poison=Math.max(S.playerStatus.poison,2);log(`${e.name}の毒霧！2ターン毒状態になった。`)}else{let drain=Math.min(S.mp,6+Math.floor(S.room/6));S.mp-=drain;log(`${e.name}の魔法！MPを${drain}吸収された。`)}}if(S.enemy&&S.enemy.charge===false&&e.type==='boss'&&Math.random()<.42){e.charge=true;log(`${e.name}は力を溜めている！次の攻撃に注意！`)}S.hp=Math.max(0,S.hp-attack);log(`${e.name}の攻撃！あなたは<span class="red">${attack}ダメージ</span>を受けた。`);if(S.hp<=0){let r=S.inventory.findIndex(x=>x.type==='revive');if(r>=0){S.inventory.splice(r,1);S.hp=1;log('不死鳥の羽が発動！HP1で復活。')}else{gameOver();return}}if(e.type==='boss'&&!e.enraged&&e.hp<=e.max*.5){e.enraged=true;e.atk=Math.ceil(e.atk*1.25);log(`<b class="red">${e.name}が怒り状態になった！攻撃力上昇！</b>`)}if(e.trait==='counter')e.guarding=true;if(e.weak>0)e.weak--;if(e.armorBreak>0)e.armorBreak--;if(S.playerStatus.wall>0)S.playerStatus.wall--;drawEnemy();update()}
+function winBattle(){let e=S.enemy,boss=e.type==='boss',elite=e.type==='elite';let reward=(boss?65:elite?25:12)+bonusCoins();S.coins+=reward;log(`<b class="gold">${e.name}を撃破！コイン+${reward}。</b>`);if(boss){let sp=learnRandomSpell();log(`ボス報酬：魔法「${sp}」を習得！`)}else if(elite&&Math.random()<.3){let a=rarePool[rand(rarePool.length)];applyItem(a);log(`エリート報酬：${a.icon}${a.name}！`)}else if(Math.random()<.12){let a=abilityPool[rand(abilityPool.length)];giveAbility(a);log(`能力獲得：${a.icon}${a.name}！`)}S.enemy=null;S.room=Math.min(30,S.room);afterRoomClear(true,boss)}
+function afterRoomClear(wasEnemy,boss=false){if(S.room>=30){if(boss){startPostEvent(true);return}victory();return}if(boss){startPostEvent(true);return}if(wasEnemy&&Math.random()<.28){startPostEvent(false);return}continueAfterEvent()}
+function startPostEvent(isBoss){S.phase='event';let ev=eventDeck[rand(eventDeck.length)];let rare=isBoss&&Math.random()<.10;show('eventArea');$('sceneTitle').textContent=isBoss?'👑 ボス撃破後の特別イベント':'🎲 ランダムイベント';let rareHtml=rare?'<p class="gold"><b>✨ レア報酬抽選に当選！</b></p>':'';$('eventArea').innerHTML=`<div class="eventbox"><h3>${ev.name}</h3><p>${ev.desc}</p>${rareHtml}<button class="good" onclick="resolveEvent(${eventDeck.indexOf(ev)},${rare})">イベントを進める</button></div>`;if(isBoss)log('ボス撃破後の特別イベントが発生！レア報酬抽選は10%。');else log('敵撃破後、ランダムイベントが発生！部屋数は進まない。')}
+function resolveEvent(i,rare){let ev=eventDeck[i],result=ev.run();log(`${ev.name}：${result}`);if(rare){let a=rarePool[rand(rarePool.length)];applyItem(a);log(`<b class="gold">レア報酬：${a.icon}${a.name}を獲得！</b>`)}update();continueAfterEvent()}
+function continueAfterEvent(){if(S.room>=30){victory();return}if(S.room>0&&S.room%3===0){openShop();return}prepareRoute()}
+function openShop(){S.phase='shop';if(!S.shopRewards.includes(S.room)){S.shopRewards.push(S.room);S.coins+=20;log('<b class="gold">ショップ到着ボーナス：コイン+20！</b>')}let pool=[...itemPool];S.shopStock=[];for(let i=0;i<4;i++){let idx=rand(pool.length),it={...pool.splice(idx,1)[0]};it.price=Math.ceil(it.price*1.5);S.shopStock.push(it)}show('shopArea');$('sceneTitle').textContent=`🏪 ショップ — ${S.room}部屋突破`;let html='<p class="muted">3部屋ごとのショップ。到着時にコイン+20。価格は基本価格の1.5倍。買った商品は売り切れ。</p><div class="shopgrid">';S.shopStock.forEach((it,i)=>{html+=`<div class="shopitem"><div class="icon">${it.icon}</div><b>${it.name}</b><div class="muted">${it.desc}</div><p class="gold">🪙 ${it.price}</p><button id="buy${i}" ${S.coins<it.price?'disabled':''} onclick="buyItem(${i})">購入</button></div>`});html+='</div><div class="eventbox"><p>階層移動時、MPは全回復せず5だけ回復する。</p><button class="good" onclick="leaveShop()">探索を続ける →</button></div>';$('shopArea').innerHTML=html;update()}
+function buyItem(i){let it=S.shopStock[i];if(!it||it.bought||S.coins<it.price)return;S.coins-=it.price;it.bought=true;applyItem(it);$(`buy${i}`).disabled=true;$(`buy${i}`).textContent='売り切れ';log(`${it.name}を購入。`);update()}
+function applyItem(it){if(it.type!=='magic')S.inventory.push({...it});if(it.type==='atk')S.atk+=it.v;if(it.type==='def')S.def+=it.v;if(it.type==='crit')S.crit=clamp(S.crit+it.v,0,20);if(it.type==='potion')S.potions+=it.v;if(it.type==='hp'){S.maxHp+=it.v;S.hp+=it.v}if(it.type==='maxmp'){S.maxMp+=it.v;S.mp+=it.v}if(it.type==='mpitem')S.mpVials+=it.v;if(it.type==='mpbig')S.mpPotions+=it.v;if(it.type==='mpfull')S.mpCrystals+=it.v;if(it.type==='magic')learnRandomSpell()}
+function leaveShop(){if(S.room>=30){victory();return}S.mp=Math.min(S.maxMp,S.mp+5);log('ショップを出発。MP+5。');prepareRoute()}
+function usePotion(){if(S.potions<=0||S.hp===S.maxHp||!S.enemy)return;S.potions--;let n=70;S.hp=Math.min(S.maxHp,S.hp+n);log(`HP薬を使用。HP+${n}。`);enemyTurn();if(S.enemy)resetPlayerRoll();update()}
+function useMpItem(){if(!S.enemy)return;let html=`<div class="spellgrid"><div class="spell"><b>魔力の小瓶 ×${S.mpVials}</b><p>MPを10回復</p><button ${S.mpVials<=0||S.mp===S.maxMp?'disabled':''} onclick="drinkMp('small')">使用</button></div><div class="spell"><b>魔力の薬 ×${S.mpPotions}</b><p>MPを25回復</p><button ${S.mpPotions<=0||S.mp===S.maxMp?'disabled':''} onclick="drinkMp('large')">使用</button></div><div class="spell"><b>魔力の結晶 ×${S.mpCrystals}</b><p>MPを全回復</p><button ${S.mpCrystals<=0||S.mp===S.maxMp?'disabled':''} onclick="drinkMp('full')">使用</button></div></div>`;openModal('🔷 MP回復アイテム',html)}
+function drinkMp(type){closeModal();if(type==='small'&&S.mpVials>0){S.mpVials--;S.mp=Math.min(S.maxMp,S.mp+10)}else if(type==='large'&&S.mpPotions>0){S.mpPotions--;S.mp=Math.min(S.maxMp,S.mp+25)}else if(type==='full'&&S.mpCrystals>0){S.mpCrystals--;S.mp=S.maxMp}else return;log('MP回復アイテムを使用した。');enemyTurn();if(S.enemy)resetPlayerRoll();update()}
+function learnRandomSpell(){let pool=spellBook.filter(x=>x.id!=='gamble'||!S.magic.some(m=>m.id==='gamble'));let base=pool[rand(pool.length)];return learnSpell(base.id)}
+function learnSpell(id){let base=spellBook.find(x=>x.id===id);if(!base)return '不明';let old=S.magic.find(x=>x.id===id);if(old&&id!=='gamble'){old.level=Math.min(3,old.level+1);log(`魔法強化！${base.name}がLv.${old.level}になった。`);return `${base.name} Lv.${old.level}`}if(!old){S.magic.push({...base,level:1});return base.name}return base.name}
+function giveAbility(a){if(S.abilities.some(x=>x.id===a.id))return;S.abilities.push({...a});if(a.kind==='crit')S.crit=clamp(S.crit+5,0,20)}
+function showMagic(){if(!S.magic.length){openModal('✨ 魔法','<p>まだ魔法を習得していない。宝箱・イベント・ショップ・ボス報酬から入手できる。</p>');return}let html='<div class="spellgrid">';S.magic.forEach((m,i)=>{let power=m.power?((m.power+(m.level-1)*Math.ceil(m.power*.5))*3):0;let chance=m.kind==='stun'?[20,50,80][Math.min(2,m.level-1)]:(m.kind==='gamble'?null:80);html+=`<div class="spell"><b>${m.icon} ${m.name} Lv.${m.level}</b><p>${m.desc}</p><p>${power?'威力：'+power+'（3倍）':'特殊効果'} ／ 消費MP：${m.cost}${chance===null?'':' ／ 成功率：'+chance+'%'}</p><button ${S.mp<m.cost||!S.enemy?'disabled':''} onclick="castMagic(${i})">使用する</button></div>`});html+='</div>';openModal('✨ 魔法を選択',html)}
+async function castMagic(i){let m=S.magic[i];if(!m||!S.enemy||S.mp<m.cost)return;closeModal();S.mp-=m.cost;let e=S.enemy,lv=m.level||1,damage=0;log(`${m.name} Lv.${lv}を発動！ MP-${m.cost}。`);$('enemySprite').classList.add('magic-flash');setTimeout(()=>$('enemySprite').classList.remove('magic-flash'),500);if(m.kind==='gamble'){let success=Math.random()<1/3;log('ギャンブル判定：成功率1/3・失敗率2/3');if(success){damage=9999;e.hp=0;log('<b class="gold">大当たり！敵に9999ダメージ！</b>')}else{S.hp=Math.max(0,S.hp-9999);log('<span class="red">ギャンブル失敗！自分に9999ダメージ！</span>');if(S.hp<=0){let r=S.inventory.findIndex(x=>x.type==='revive');if(r>=0){S.inventory.splice(r,1);S.hp=1;log('不死鳥の羽が発動！HP1で復活。')}else{drawEnemy();update();gameOver();return}}}}else{let chance=m.kind==='stun'?([.2,.5,.8][Math.min(2,lv-1)]):.8;if(Math.random()>=chance){log(`<span class="red">${m.name}は失敗！効果は発動しなかった。</span>（成功率${Math.round(chance*100)}%）`)}else if(m.kind==='damage'){damage=(m.power+(lv-1)*Math.ceil(m.power*.5))*3;e.hp=Math.max(0,e.hp-damage);log(`${m.name}成功！敵に <b class="green">${damage}ダメージ</b>！（通常の3倍火力）`)}else if(m.kind==='freeze'){damage=(m.power+(lv-1)*3)*3;e.hp=Math.max(0,e.hp-damage);e.frozen=Math.max(e.frozen,2);log(`フリーズ成功！${damage}ダメージ＋敵を2ターン凍結！`)}else if(m.kind==='wall'){S.playerStatus.wall=Math.max(S.playerStatus.wall,2);log('アイアンウォール！2ターンの間、受ける攻撃を80%軽減！')}else if(m.kind==='heal'){let n=35+(lv-1)*15;S.hp=Math.min(S.maxHp,S.hp+n);log(`ヒール成功！HP+${n}。`)}else if(m.kind==='healbig'){let n=75+(lv-1)*20;S.hp=Math.min(S.maxHp,S.hp+n);log(`グレーターヒール成功！HP+${n}。`)}else if(m.kind==='weak'){e.weak=Math.max(e.weak,2);log('ウィークネス成功！敵の攻撃力を2ターン低下！')}else if(m.kind==='break'){e.armorBreak=Math.max(e.armorBreak,2);e.guarding=false;log('アーマーブレイク成功！敵の防御を2ターン破壊！')}else if(m.kind==='stun'){e.stun=1;log(`スタン成功！（成功率${Math.round(chance*100)}%）敵の次の行動を止める！`)}else if(m.kind==='poison'){e.poison=Math.max(e.poison,2);log('ポイズン成功！敵を2ターン毒状態にした！')}else if(m.kind==='atkUp'){S.playerStatus.atkUp=Math.max(S.playerStatus.atkUp,2);log('ブレイブ成功！2ターンの間、攻撃力+10！')}}drawEnemy();update();if(e.hp<=0){winBattle();return}enemyTurn();if(S.enemy)resetPlayerRoll();update()}
+function showInventory(){let inv=[...S.inventory,...S.abilities,...S.magic.map(m=>({...m,name:m.name+' Lv.'+m.level,desc:'魔法'}))];let html=`<p>HP薬：${S.potions}個 ／ MP小瓶：${S.mpVials}個 ／ MP薬：${S.mpPotions}個 ／ MP結晶：${S.mpCrystals}個</p><p>HP：${S.hp}/${S.maxHp}　MP：${S.mp}/${S.maxMp}</p><div class="items">${inv.map(x=>`<div class="item">${x.icon||'✦'} <b>${x.name}</b><span class="muted">${x.desc||''}</span></div>`).join('')||'<p>所持品なし</p>'}</div>`;openModal('🎒 アイテム一覧',html)}
+function showHelp(){openModal('遊び方',`<p><b>最初の魔法：</b>冒険開始時にファイア・アイアンウォール・スタンから1つ選ぶ。</p><p><b>敵のHP：</b>通常敵は1部屋目200、以降1部屋ごとに+30。エリート・ボスには少し補正がある。</p><p><b>進行：</b>全30部屋。5・10・15・20・25部屋目にボス、30部屋目は最終ボス。3部屋突破ごとにショップ。</p><p><b>ルート：</b>ルートダイス1〜3で左、4〜6で右。通常探索では必ず片方に敵ルートがあり、もう片方は敵・宝箱・休息などから選ばれる。</p><p><b>戦闘：</b>サイコロ5個を合計3回まで振る（最初の1回＋振り直し2回）。サイコロをタップするとキープ。役は振るたびに更新される。</p><p><b>役の基本ダメージ：</b>目無し1／1ペア20／2ペア35／3カード50／ストレート65／フルハウス75／4カード90／5カード110。攻撃力を加算。クリティカルは2倍。</p><p><b>魔法：</b>魔法ごとにMPを消費。ファイア20、サンダー25、フリーズ5が基本攻撃力。ポイズンは継続ダメージ。ギャンブルは1/3で敵に9999ダメージ、2/3で自分に9999ダメージ。</p><p><b>イベント：</b>敵撃破後に28%でイベント。イベントでは部屋数は進まない。ボス撃破後は特別イベントが必ず発生し、レアアイテム抽選は10%。</p><p><b>HP薬：</b>HPを70回復。魔力の小瓶はMP+10、魔力の薬はMP+25、魔力の結晶はMP全回復。階層移動時のMP回復はショップ後の+5のみ。</p><p><b>魔法強化：</b>同じ魔法を再入手すると最大Lv.3まで強化（ギャンブルを除く）。敵には防御・高速・魔法・再生・反撃型がいる。</p>`)}
+function openModal(t,b){$('modalTitle').textContent=t;$('modalBody').innerHTML=b;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function gameOver(){S.enemy=null;show('eventArea');$('sceneTitle').textContent='GAME OVER';$('eventArea').innerHTML=`<div class="eventbox"><h2 class="red">冒険はここで終わった……</h2><p>${S.room}部屋目で力尽きた。</p><button class="primary" onclick="restartGame()">最初から挑戦</button></div>`;log('<b class="red">GAME OVER</b>')}
+function victory(){S.enemy=null;show('eventArea');$('sceneTitle').textContent='DUNGEON CLEAR';$('eventArea').innerHTML='<div class="eventbox"><h2 class="gold">🎉 ダンジョン制覇！</h2><p>30部屋目の最終ボスを撃破した！</p><button onclick="restartGame()">もう一度遊ぶ</button></div>';log('<b class="gold">30部屋のダンジョンを制覇！</b>')}
+function chooseStarterSpell(id){if(S.room!==0||S.phase!=='route'||S.magic.length)return;let name=learnSpell(id);closeModal();log(`冒険開始！最初の魔法「${name}」を習得した。`);prepareRoute();update()}
+function begin(){S.phase='route';openModal('✨ 最初の魔法を選ぼう',`<p>冒険の最初に、次の3つから魔法を1つ選べる。選んだ魔法は最初から使えるよ。</p><div class="spellgrid"><div class="spell"><b>🔥 ファイア</b><p>MP8消費。敵に60ダメージ（成功率80%）。</p><button class="primary" onclick="chooseStarterSpell('fire')">ファイアを選ぶ</button></div><div class="spell"><b>🧱 アイアンウォール</b><p>MP12消費。2ターンの間、受ける攻撃を80%軽減（成功率80%）。</p><button class="good" onclick="chooseStarterSpell('wall')">アイアンウォールを選ぶ</button></div><div class="spell"><b>💫 スタン</b><p>MP15消費。成功率20%。レベルアップで50%→80%。</p><button onclick="chooseStarterSpell('stun')">スタンを選ぶ</button></div></div>`);update()}
+if(!restoreSavedGame(false))begin();
 </script></body></html>
